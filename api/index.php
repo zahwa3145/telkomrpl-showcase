@@ -1,21 +1,3 @@
 <?php
 
-namespace App\Providers;
-
-use Illuminate\Support\Facades\URL;
-use Illuminate\Support\ServiceProvider;
-
-class AppServiceProvider extends ServiceProvider
-{
-    public function register(): void
-    {
-        //
-    }
-
-    public function boot(): void
-    {
-        if (config('app.env') === 'production' || isset($_SERVER['VERCEL'])) {
-            URL::forceScheme('https');
-        }
-    }
-}
+require __DIR__ . '/../public/index.php';
